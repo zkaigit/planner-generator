@@ -4,7 +4,7 @@ A free, single-page web app for generating **printable paper planner pages** —
 weekly command centers, project dashboards, meeting notes, habit trackers and more. Pick a page type,
 set the date or project, print it or save it as a PDF.
 
-**→ [Open the planner generator](https://aaldrich29.github.io/planner-generator/)**
+**→ [Open the planner generator](https://zkaigit.github.io/planner-generator/)**
 
 No install, no account, and your planner content never leaves your browser. It's one HTML file with no
 dependencies — save it locally and it works offline forever.
@@ -19,7 +19,7 @@ dependencies — save it locally and it works offline forever.
 3. **Print it** with *Print / Save PDF* — or click *+ Queue* to stack up several pages and print
    them in a single job.
 
-Use the **Size** menu to select Letter (8.5″ × 11″), A4 (210 × 297 mm), A5 (148 × 210 mm), or reMarkable 1/2.
+Use the **Size** menu to select Letter (8.5″ × 11″), A4 (210 × 297 mm), A5 (148 × 210 mm), A4 – 2 × A5 (Cut & Punch), or reMarkable 1/2.
 In the print dialog select the matching paper, margins **None**, scale **100%** (actual size), and turn off browser headers/footers.
 
 ### A4 and A5 paper
@@ -27,8 +27,14 @@ In the print dialog select the matching paper, margins **None**, scale **100%** 
 - ISO page sizes are native PDF dimensions, with mirrored binding margins.
 - A5 uses compact table, calendar, task and note layouts. Dense templates may fit their content further while keeping the paper and binding margins unchanged.
 - Use Right pg / Left pg to choose the inner binding edge; Center makes the margins equal.
-- For A5 booklets on A4 paper, first save an A5 PDF, arrange content so facing pages have the correct parity, then use a PDF viewer's booklet printing feature. For loose refills, use two pages per A4 sheet and cut.
+- For A5 booklets on A4 paper, first save an A5 PDF, arrange content so facing pages have the correct parity, then use a PDF viewer's booklet printing feature. For loose refills, choose **A4 – 2 × A5 (Cut & Punch)** for native landscape A4 imposition.
 - Test one sheet on your printer before printing a large batch; actual printer margins and duplex alignment vary.
+
+### A4 – 2 × A5 (Cut & Punch)
+
+Print with A4 landscape, actual size (100%), no margins, **one page per sheet**, browser headers and footers off. The preview is one A5 leaf; the output pairs two leaves per A4 sheet. A final odd leaf gets a blank half. Use the optional center cut guide. For duplex, select short-edge flip on the landscape sheet; the paired back order is mirrored automatically. Test one sheet before manually reloading or printing a batch.
+
+See [paper layout and print verification](docs/print-layout.md) for dimensions, design differences, and test artifacts.
 
 ## What's included
 
