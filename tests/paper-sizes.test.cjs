@@ -30,11 +30,12 @@ const context = vm.createContext({
   }
 });
 vm.runInContext(source, context);
-for (const [size, css] of Object.entries({letter:'', a4:'210mm 297mm', a5:'148mm 210mm', rm:'6.2124in 8.2832in'})) {
+for (const [size, css] of Object.entries({letter:'', a4:'210mm 297mm', a5:'148mm 210mm', 'a5-cut':'297mm 210mm', rm:'6.2124in 8.2832in'})) {
   vm.runInContext(`setPageSize('${size}')`, context);
   assert.equal(element('inp-page-size').value, size);
   assert.equal(element('page-size-css').textContent, css ? `@page { size: ${css}; margin: 0; }` : '');
-  assert.equal(classes.has('size-a5'), size === 'a5');
+  assert.equal(classes.has('size-a5'), size === 'a5' || size === 'a5-cut');
+  assert.equal(classes.has('size-cut'),size === 'a5-cut');
   const outputs = vm.runInContext('Object.entries(PAGE_MAP).map(([id, fn]) => [id, fn()])', context);
   for (const [id, out] of outputs) {
     assert.match(out, /class="planner-page"/, `${size}: ${id}`);
@@ -48,3 +49,11 @@ assert.equal(element('inp-page-size').value,'letter');
 assert.match(html, /body\.size-a4 \.planner-page \{ width: 210mm; height: 297mm; \}/);
 assert.match(html, /body\.size-a5 \.planner-page \{ width: 148mm; height: 210mm; \}/);
 console.log('Paper size switching and template generation passed (DOM stub; not a visual/PDF test).');
+
+const plan = (leaves, duplex) => JSON.parse(vm.runInContext('JSON.stringify(planCutSides(' + JSON.stringify(leaves) + ',' + duplex + '))',context));
+const leaves = [{front:'F1',back:'B1'},{front:'F2',back:'B2'},{front:'F3',back:'B3'}];
+assert.deepEqual(plan(leaves,false),[['F1','F2'],['F3',null]]);
+assert.deepEqual(plan(leaves,true),[['F1','F2'],['B2','B1'],['F3',null],[null,'B3']]);
+assert.deepEqual(plan([{front:'F1',back:null}],true),[['F1',null],[null,null]]);
+assert.deepEqual(plan([],true),[]);
+console.log('Simplex, mirrored short-edge duplex, and odd count padding passed.');
