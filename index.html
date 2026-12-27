@@ -521,7 +521,7 @@ body.size-a5 .tlbl { width: 28pt; padding-right: 2pt; }
 body.size-a5 .habit-name-hdr, body.size-a5 .habit-name-cell { width: 25mm; }
 body.size-a5 .habit-day-hdr { font-size: 4.5pt; min-width: 0; }
 body.size-a5 .wp-grid { height: auto; flex: 1 1 auto; min-height: 0; }
-body.size-a5 .wp-cell-hdr { flex-wrap: wrap; padding: 2pt 3pt; letter-spacing: 0; }
+body.size-a5 .wp-cell-hdr { flex-wrap: wrap; padding: 2pt 3pt; }
 body.size-a5 .wp-pool { gap: 5pt; }
 body.size-a5 .wp-cell-lines .wline { height: auto; }
 body.size-a5 .print-name { bottom: 3mm; right: 8mm; }
@@ -2682,6 +2682,12 @@ function fitIsoContent(root) {
       inner.appendChild(content);
     }
     const cs = getComputedStyle(inner);
+    // Keep the original layout's alignment inside the fitting wrapper
+    // (e.g. divider pages must remain vertically and horizontally centered).
+    content.style.justifyContent = cs.justifyContent;
+    content.style.alignItems = cs.alignItems;
+    content.style.rowGap = cs.rowGap;
+    content.style.columnGap = cs.columnGap;
     const width = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const height = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (width <= 0 || height <= 0) return;
