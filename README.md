@@ -19,8 +19,16 @@ dependencies — save it locally and it works offline forever.
 3. **Print it** with *Print / Save PDF* — or click *+ Queue* to stack up several pages and print
    them in a single job.
 
-Pages are letter size (8.5″ × 11″). In your browser's print dialog set margins to **None** and scale
-to **100%**.
+Use the **Size** menu to select Letter (8.5″ × 11″), A4 (210 × 297 mm), A5 (148 × 210 mm), or reMarkable 1/2.
+In the print dialog select the matching paper, margins **None**, scale **100%** (actual size), and turn off browser headers/footers.
+
+### A4 and A5 paper
+
+- ISO page sizes are native PDF dimensions, with mirrored binding margins.
+- A5 uses compact table, calendar, task and note layouts. Dense templates may fit their content further while keeping the paper and binding margins unchanged.
+- Use Right pg / Left pg to choose the inner binding edge; Center makes the margins equal.
+- For A5 booklets on A4 paper, first save an A5 PDF, arrange content so facing pages have the correct parity, then use a PDF viewer's booklet printing feature. For loose refills, use two pages per A4 sheet and cut.
+- Test one sheet on your printer before printing a large batch; actual printer margins and duplex alignment vary.
 
 ## What's included
 
