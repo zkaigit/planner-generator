@@ -19,3 +19,5 @@ For a single-sided job, the pair is F1/F2, F3/F4, etc.; an odd final position is
 Run `node tests/paper-sizes.test.cjs` for basic and side-order tests. The ISO print validation workflow additionally uses real Chromium, verifies PDF media boxes and page counts across five sizes, tests print queue and 2027 dated scenarios and rasterizes the actual PDFs. Download the `iso-print-pdfs` artifact for the PDFs, every rasterized page, side-by-side comparisons and detailed JSON/Markdown layout audit.
 
 The visual audit also checks that divider titles remain centered like the original Letter, compares all Letter raster images pixel-for-pixel, and extracts text from physical halves of an actual duplex PDF to verify the dates and blank positions, not merely the DOM-side order.
+
+The sidebar's weekly bundle duplex guidance changes to short-edge flip in Cut & Punch mode; normal portrait paper continues to use long-edge flip. The print queue summary reports physical A4 sheets and logical A5 leaves.
