@@ -9,11 +9,11 @@
 <link rel="canonical" href="https://aaldrich29.github.io/planner-generator/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Planner Generator — Printable Paper Planner Pages">
-<meta property="og:description" content="Generate and print letter-size planner pages for a paper productivity binder. Daily, weekly, project, people and reference sheets. Free, no signup, runs entirely in your browser.">
+<meta property="og:description" content="Generate and print A4, A5 and Letter planner pages for a paper productivity binder. Daily, weekly, project, people and reference sheets. Free, no signup, runs entirely in your browser.">
 <meta property="og:url" content="https://aaldrich29.github.io/planner-generator/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Planner Generator — Printable Paper Planner Pages">
-<meta name="twitter:description" content="Generate and print letter-size planner pages for a paper productivity binder. Free, no signup, runs entirely in your browser.">
+<meta name="twitter:description" content="Generate and print A4, A5 and Letter planner pages for a paper productivity binder. Free, no signup, runs entirely in your browser.">
 <!-- GoatCounter: privacy-friendly page-view counts, no cookies. Absolute https so a
      locally saved copy opened over file:// simply no-ops instead of erroring. -->
 <script data-goatcounter="https://planner.goatcounter.com/count"
@@ -491,6 +491,55 @@ body {
 
 @page { size: 8.5in 11in; margin: 0; }
 
+/* ─── ISO PAPER SIZES ───
+   Real paper dimensions; A5 uses compact content geometry rather than a
+   scaled-down Letter page. Binding allowance is kept in physical units. */
+.iso-content { display: flex; flex-direction: column; flex: none; min-width: 0; min-height: 0; }
+body.size-a4 .planner-page { width: 210mm; height: 297mm; }
+body.size-a4 .page-inner { padding: 13mm 13mm 13mm 22mm; }
+body.size-a4 .page-inner.lp { padding: 13mm 22mm 13mm 13mm; }
+body.size-a4 .page-inner.cp { padding: 13mm 17.5mm; }
+body.size-a5 .planner-page { width: 148mm; height: 210mm; }
+body.size-a5 .page-inner { padding: 8mm 8mm 8mm 15mm; }
+body.size-a5 .page-inner.lp { padding: 8mm 15mm 8mm 8mm; }
+body.size-a5 .page-inner.cp { padding: 8mm 11.5mm; }
+body.size-a5 .pg-title { font-size: 8pt; gap: 4pt; flex-wrap: wrap; margin-bottom: 4pt; }
+body.size-a5 .pg-date { font-size: 6.5pt; }
+body.size-a5 .sec-label { font-size: 6pt; letter-spacing: .06em; }
+body.size-a5 .pt { table-layout: fixed; font-size: 7pt; }
+body.size-a5 .pt th { overflow-wrap: anywhere; font-size: 6pt; letter-spacing: .025em; padding: 1pt 2pt; }
+body.size-a5 .pt td { height: 5mm; padding: 0 2pt; }
+body.size-a5 .wline, body.size-a5 .cb-row { height: 5.5mm; }
+body.size-a5 .num-row { height: 6mm; }
+body.size-a5 .rtn-row { height: 4.5mm; }
+body.size-a5 .cb { width: 9pt; height: 9pt; margin-right: 3px; }
+body.size-a5 .box-border { margin-bottom: 4pt; padding: 3pt 4pt; }
+body.size-a5 .wcc-bottom { height: 53mm; gap: 5pt; }
+body.size-a5 .wcc-br { flex: 0 0 32mm; }
+body.size-a5 .wcc-col-hdr { padding: 2pt 1pt; letter-spacing: 0; }
+body.size-a5 .des-body { gap: 5pt; }
+body.size-a5 .des-left { width: 43mm; }
+body.size-a5 .tlbl { width: 28pt; padding-right: 2pt; }
+body.size-a5 .habit-name-hdr, body.size-a5 .habit-name-cell { width: 25mm; }
+body.size-a5 .habit-day-hdr { font-size: 4.5pt; min-width: 0; }
+body.size-a5 .wp-grid { height: auto; flex: 1 1 auto; min-height: 0; }
+body.size-a5 .wp-cell-hdr { flex-wrap: wrap; padding: 2pt 3pt; letter-spacing: 0; }
+body.size-a5 .wp-pool { gap: 5pt; }
+body.size-a5 .wp-cell-lines .wline { height: auto; }
+body.size-a5 .print-name { bottom: 3mm; right: 8mm; }
+body.size-a5 .print-pnum { bottom: 3mm !important; left: 8mm !important; }
+body.size-a4 .show-guides .page-inner::before,
+body.size-a5 .show-guides .page-inner::before { inset: 0; border: 0; }
+body.size-a4 .show-guides .planner-page::after,
+body.size-a5 .show-guides .planner-page::after { display: none; }
+/* Guide follows actual padding, including the selected binding side. */
+body.size-a4 .show-guides .page-inner::before { inset: 13mm 13mm 13mm 22mm; border: 1px dashed rgba(0,150,255,.25); }
+body.size-a4 .show-guides .page-inner.lp::before { inset: 13mm 22mm 13mm 13mm; }
+body.size-a4 .show-guides .page-inner.cp::before { inset: 13mm 17.5mm; }
+body.size-a5 .show-guides .page-inner::before { inset: 8mm 8mm 8mm 15mm; border: 1px dashed rgba(0,150,255,.25); }
+body.size-a5 .show-guides .page-inner.lp::before { inset: 8mm 15mm 8mm 8mm; }
+body.size-a5 .show-guides .page-inner.cp::before { inset: 8mm 11.5mm; }
+
 /* ─── PAGE SIZE: reMarkable 1/2 ───
    Screen is 1404×1872 px @ 226 dpi = 6.2124in × 8.2832in (3:4). Renderers are written
    in letter inches, so instead of re-flowing each one we lay the page out on a smaller
@@ -757,6 +806,8 @@ dialog::backdrop { background: rgba(0,0,0,0.35); }
     <label>Size</label>
     <select id="inp-page-size" style="font-size:10px" onchange="setPageSize(this.value)" title="Paper size for printing / PDF">
       <option value="letter">Letter</option>
+      <option value="a4">A4 (210 × 297 mm)</option>
+      <option value="a5">A5 (148 × 210 mm)</option>
       <option value="rm">reMarkable 1/2</option>
     </select>
   </div>
@@ -1083,7 +1134,7 @@ function pgAnnualDeadlines() {
 function pgBrainDump() {
   return `<div class="planner-page"><div class="page-inner">
     <div class="pg-title">INBOX / BRAIN DUMP</div>
-    ${flexrows(32)}
+    ${flexrows(document.body.classList.contains('size-a5') ? 25 : 32)}
   </div></div>`;
 }
 
@@ -1221,7 +1272,7 @@ function pgWeeklyPlan() {
       : fmtShort(def.d);
     return `<div class="wp-cell">
       <div class="wp-cell-hdr">${def.name}${dateLbl ? `<span class="wp-cell-date">${dateLbl}</span>` : ''}</div>
-      <div class="wp-cell-lines">${wlines(10)}</div>
+      <div class="wp-cell-lines">${wlines(document.body.classList.contains('size-a5') ? 8 : 10)}</div>
     </div>`;
   }
 
@@ -1229,7 +1280,7 @@ function pgWeeklyPlan() {
   const row2 = dayDefs.slice(3, 6).map(dayCell).join('');
 
   // Two-column checkbox pool — 10 rows each
-  const poolCol = cbrows(10);
+  const poolCol = cbrows(document.body.classList.contains('size-a5') ? 7 : 10);
 
   return `<div class="planner-page"><div class="page-inner">
     <div class="pg-title">WEEKLY PLAN
@@ -1458,7 +1509,7 @@ function pgNotesPage(dateStr) {
       <div style="flex:1"><div class="sec-label">Title</div><div class="wline"></div></div>
       <div style="flex:0 0 1.6in"><div class="sec-label">Date</div>${dateLine}</div>
     </div>
-    ${flexrows(31)}
+    ${flexrows(document.body.classList.contains('size-a5') ? 25 : 31)}
   </div></div>`;
 }
 
@@ -2388,12 +2439,12 @@ function pgBibleReadingPlan() {
   const BW = 10, BH = 9, BGAP = 1;   // box width, height, gap
   const BSTEP = BW + BGAP;             // 11pt per box cell
   const LW = 76;                        // label column width
-  const BOX_AREA = 414;                 // available pt for boxes (≈5.75in)
+  const BOX_AREA = document.body.classList.contains('size-a5') ? 265 : 414;                 // available pt for boxes (≈5.75in)
   const BPR = Math.floor(BOX_AREA / BSTEP); // boxes per row = 37
   const RH = 12;                        // row height (box + gap below)
   const BGAP_BOOK = 3;                  // gap between books
   const SH = 15;                        // section header height
-  const PH = 648;                       // usable page height
+  const PH = document.body.classList.contains('size-a5') ? 520 : 648;                       // usable page height
   const TITLE_H = 28;                   // first-page title
 
   // Paginate
@@ -2544,7 +2595,9 @@ function applyMarginToEl(el, mode) {
 
 function applyMargin() {
   const mode = getMarginMode();
-  document.querySelectorAll('#preview-wrapper .page-inner').forEach(el => applyMarginToEl(el, mode));
+  const root = document.getElementById('preview-wrapper');
+  root.querySelectorAll('.page-inner').forEach(el => applyMarginToEl(el, mode));
+  fitIsoContent(root);
 }
 
 function injectPrintExtras(wrapper) {
@@ -2574,11 +2627,53 @@ function doPrint() {
   } else {
     tmp.innerHTML = (PAGE_MAP[currentPageId] || (() => ''))();
   }
-  applyMarginToEl(tmp.querySelector('.page-inner'), backMode);
+  tmp.querySelectorAll('.page-inner').forEach(el => applyMarginToEl(el, backMode));
   wrapper.innerHTML = front + tmp.innerHTML;
   injectPrintExtras(wrapper);
   window.print();
   wrapper.innerHTML = front;
+}
+
+function compactA5(root) {
+  if (!document.body.classList.contains('size-a5')) return;
+  root.querySelectorAll('.page-inner [style]').forEach(el => {
+    if (el.dataset.compactA5) return;
+    // Reflow the original fixed inch dimensions into the new writable area.
+    // Typography and borders are not globally scaled.
+    el.style.cssText = el.style.cssText.replace(/(-?\d*\.?\d+)in\b/g,
+      (_, value) => (Number(value) * 0.70).toFixed(3) + 'in');
+    el.dataset.compactA5 = '1';
+  });
+}
+
+// Keep the physical paper and binding margins fixed. Only dense content
+// which cannot reflow within the available area is given additional room.
+function fitIsoContent(root) {
+  if (!document.body.classList.contains('size-a5') &&
+      !document.body.classList.contains('size-a4')) return;
+  root.querySelectorAll('.page-inner').forEach(inner => {
+    let content = inner.querySelector(':scope > .iso-content');
+    if (!content) {
+      content = document.createElement('div');
+      content.className = 'iso-content';
+      while (inner.firstChild) content.appendChild(inner.firstChild);
+      inner.appendChild(content);
+    }
+    const cs = getComputedStyle(inner);
+    const width = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const height = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (width <= 0 || height <= 0) return;
+    let scale = 1;
+    for (let i = 0; i < 8; i++) {
+      content.style.zoom = scale;
+      content.style.width = `${width / scale}px`;
+      content.style.height = `${height / scale}px`;
+      const ratio = Math.min(1, content.clientWidth / Math.max(content.scrollWidth, 1),
+                                content.clientHeight / Math.max(content.scrollHeight, 1));
+      if (ratio >= 0.995) break;
+      scale *= Math.min(ratio * 0.98, 0.98);
+    }
+  });
 }
 
 function renderCurrent() {
@@ -2586,6 +2681,7 @@ function renderCurrent() {
   const fn = PAGE_MAP[currentPageId];
   if (!fn) return;
   document.getElementById('preview-wrapper').innerHTML = fn();
+  compactA5(document.getElementById('preview-wrapper'));
   applyMargin();
   inkify(document.getElementById('preview-wrapper'));
   rescale();
@@ -3069,15 +3165,20 @@ function inkify(root) {
   });
 }
 
-window.addEventListener('beforeprint', () => inkify(document.getElementById('preview-wrapper')));
+window.addEventListener('beforeprint', () => {
+  const root = document.getElementById('preview-wrapper');
+  compactA5(root);
+  fitIsoContent(root);
+  inkify(root);
+});
 
 function setPageSize(size) {
-  if (size !== 'rm') size = 'letter';
+  if (!['letter', 'a4', 'a5', 'rm'].includes(size)) size = 'letter';
   STORAGE.set('pageSize', size);
   document.getElementById('inp-page-size').value = size;
-  document.body.classList.toggle('size-rm', size === 'rm');
-  document.getElementById('page-size-css').textContent =
-    size === 'rm' ? '@page { size: 6.2124in 8.2832in; margin: 0; }' : '';
+  for (const key of ['rm', 'a4', 'a5']) document.body.classList.toggle('size-' + key, size === key);
+  const paper = { rm: '6.2124in 8.2832in', a4: '210mm 297mm', a5: '148mm 210mm' }[size];
+  document.getElementById('page-size-css').textContent = paper ? `@page { size: ${paper}; margin: 0; }` : '';
   renderCurrent(); // re-render so the preview picks up / drops the reMarkable ink pass
 }
 
@@ -3207,25 +3308,29 @@ function printQueueItems() {
   const modes = [];
   let html = '';
 
+  const append = (markup, mode) => {
+    html += markup;
+    const count = (markup.match(/class="planner-page"/g) || []).length;
+    for (let i = 0; i < count; i++) modes.push(mode);
+  };
   for (const item of printQueue) {
     if (item.pageId === '__blank__') {
-      html += BLANK_PAGE; modes.push('center');
-      if (duplex === 'double') { html += BLANK_PAGE; modes.push('center'); }
+      append(BLANK_PAGE, 'center');
+      if (duplex === 'double') append(BLANK_PAGE, 'center');
       continue;
     }
 
-    html += renderWithParams(item.pageId, item.params);
-    modes.push(item.margin);
+    append(renderWithParams(item.pageId, item.params), item.margin);
     const bm = getBackMode(item.margin);
 
     if (item.back === 'notes') {
-      html += pgNotesPage(); modes.push(bm);
+      append(pgNotesPage(), bm);
     } else if (item.back === 'notes-dated') {
-      html += pgNotesPage(notesDateLabel(item.pageId, item.params)); modes.push(bm);
+      append(pgNotesPage(notesDateLabel(item.pageId, item.params)), bm);
     } else if (item.back === 'duplicate') {
-      html += renderWithParams(item.pageId, item.params); modes.push(bm);
+      append(renderWithParams(item.pageId, item.params), bm);
     } else if (duplex === 'double') {
-      html += BLANK_PAGE; modes.push('center');
+      append(BLANK_PAGE, 'center');
     }
   }
 
@@ -3262,9 +3367,8 @@ function rescale() {
   if (!wrap.firstElementChild) return;
   const aw = area.clientWidth - 40;
   const ah = area.clientHeight - 40;
-  const rm = document.body.classList.contains('size-rm');
-  const pw = rm ? 672 : 816;  // 7in / 8.5in @ 96dpi
-  const ph = rm ? 895 : 1056; // 9.32in / 11in @ 96dpi
+  const pw = wrap.firstElementChild.offsetWidth;
+  const ph = wrap.firstElementChild.offsetHeight;
   const scale = Math.min(aw / pw, ah / ph, 1);
   wrap.style.transform = `scale(${scale})`;
   wrap.style.transformOrigin = 'top center';
@@ -3387,7 +3491,7 @@ function toggleSec(hdr) {
 
     <div style="font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#999;margin-bottom:8px">Worth knowing</div>
     <ul style="font-size:12.5px;line-height:1.65;color:#444;padding-left:20px;margin-bottom:20px">
-      <li>Pages are letter size (8.5&Prime; × 11&Prime;). In your browser's print dialog, set margins to <strong>None</strong> and scale to <strong>100%</strong>.</li>
+      <li>Choose Letter, A4 (210 × 297 mm), A5 (148 × 210 mm), or reMarkable 1/2 in Size. Match the paper size when printing. In your browser's print dialog, set margins to <strong>None</strong> and scale to <strong>100%</strong>.</li>
       <li>The <strong>Margin</strong> setting shifts the binding edge for left- or right-hand pages in a binder.</li>
       <li>Star any page (★) to pin it to Favorites. Your accent color, name, favorites and saved queues are remembered on this device.</li>
     </ul>
