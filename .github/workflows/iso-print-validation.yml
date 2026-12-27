@@ -1,23 +1,28 @@
 name: ISO print validation
 on:
   push:
-    branches: [feature/iso-paper-sizes, main]
+    branches: [feature/iso-paper-sizes, feature/a4-cut-a5, main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   print:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node tests/paper-sizes.test.cjs
       - run: npm install --no-save --no-package-lock playwright pdf-lib
       - run: npx playwright install --with-deps chromium
-      - run: node tests/browser-print.test.cjs
+      - run: git show 73d97795561ab0d22a5db93c8f4bf032e34b1c2c:index.html > "$RUNNER_TEMP/original-letter.html"
+      - run: PLANNER_BASELINE="$RUNNER_TEMP/original-letter.html" node tests/browser-print.test.cjs
+      - run: python -m pip install pymupdf pillow
+      - run: python tests/render-print-audit.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -503,27 +503,25 @@ body.size-a5 .planner-page { width: 148mm; height: 210mm; }
 body.size-a5 .page-inner { padding: 8mm 8mm 8mm 15mm; }
 body.size-a5 .page-inner.lp { padding: 8mm 15mm 8mm 8mm; }
 body.size-a5 .page-inner.cp { padding: 8mm 11.5mm; }
-body.size-a5 .pg-title { font-size: 8pt; gap: 4pt; flex-wrap: wrap; margin-bottom: 4pt; }
-body.size-a5 .pg-date { font-size: 6.5pt; }
-body.size-a5 .sec-label { font-size: 6pt; letter-spacing: .06em; }
-body.size-a5 .pt { table-layout: fixed; font-size: 7pt; }
-body.size-a5 .pt th { overflow-wrap: anywhere; font-size: 6pt; letter-spacing: .025em; padding: 1pt 2pt; }
+body.size-a5 .pg-title { gap: 4pt; flex-wrap: wrap; margin-bottom: 4pt; }
+body.size-a5 .pt { table-layout: fixed; }
+body.size-a5 .pt th { overflow-wrap: anywhere; padding: 1pt 2pt; }
 body.size-a5 .pt td { height: 5mm; padding: 0 2pt; }
-body.size-a5 .wline, body.size-a5 .cb-row { height: 5.5mm; }
-body.size-a5 .num-row { height: 6mm; }
-body.size-a5 .rtn-row { height: 4.5mm; }
-body.size-a5 .cb { width: 9pt; height: 9pt; margin-right: 3px; }
+body.size-a5 .wline, body.size-a5 .cb-row { height: 6mm; }
+body.size-a5 .num-row { height: 6.5mm; }
+body.size-a5 .rtn-row { height: 5mm; }
+body.size-a5 .cb { margin-right: 3px; }
 body.size-a5 .box-border { margin-bottom: 4pt; padding: 3pt 4pt; }
 body.size-a5 .wcc-bottom { height: 53mm; gap: 5pt; }
 body.size-a5 .wcc-br { flex: 0 0 32mm; }
-body.size-a5 .wcc-col-hdr { padding: 2pt 1pt; letter-spacing: 0; }
+body.size-a5 .wcc-col-hdr { padding: 2pt 1pt; overflow-wrap: anywhere; }
 body.size-a5 .des-body { gap: 5pt; }
 body.size-a5 .des-left { width: 43mm; }
 body.size-a5 .tlbl { width: 28pt; padding-right: 2pt; }
 body.size-a5 .habit-name-hdr, body.size-a5 .habit-name-cell { width: 25mm; }
 body.size-a5 .habit-day-hdr { font-size: 4.5pt; min-width: 0; }
 body.size-a5 .wp-grid { height: auto; flex: 1 1 auto; min-height: 0; }
-body.size-a5 .wp-cell-hdr { flex-wrap: wrap; padding: 2pt 3pt; letter-spacing: 0; }
+body.size-a5 .wp-cell-hdr { flex-wrap: wrap; padding: 2pt 3pt; }
 body.size-a5 .wp-pool { gap: 5pt; }
 body.size-a5 .wp-cell-lines .wline { height: auto; }
 body.size-a5 .print-name { bottom: 3mm; right: 8mm; }
@@ -539,6 +537,22 @@ body.size-a4 .show-guides .page-inner.cp::before { inset: 13mm 17.5mm; }
 body.size-a5 .show-guides .page-inner::before { inset: 8mm 8mm 8mm 15mm; border: 1px dashed rgba(0,150,255,.25); }
 body.size-a5 .show-guides .page-inner.lp::before { inset: 8mm 15mm 8mm 8mm; }
 body.size-a5 .show-guides .page-inner.cp::before { inset: 8mm 11.5mm; }
+
+/* A4 cut & punch: two native portrait A5 leaves, no printer-side scaling.
+   The 1 mm ISO rounding difference is shared across the two 148.5 mm cells. */
+#cut-print-root { position: absolute; left: -100000px; top: 0; }
+.cut-sheet { width: 297mm; height: 210mm; position: relative; display: flex; overflow: hidden; background: white; }
+.cut-cell { width: 148.5mm; height: 210mm; flex: none; display: flex; justify-content: center; }
+.cut-cell > .planner-page { flex: none; box-shadow: none; }
+.cut-sheet.cut-mark::after { content: ''; position: absolute; top: 5mm; bottom: 5mm; left: 148.5mm; border-left: .35pt dashed #aaa; pointer-events: none; }
+@media print {
+  #cut-print-root { display: none; }
+  body.size-cut #preview-wrapper { display: none !important; }
+  body.size-cut #cut-print-root { display: block; position: static; }
+  .cut-sheet { break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+  .cut-sheet:last-child { break-after: auto; page-break-after: auto; }
+  .cut-cell > .planner-page { break-after: auto; page-break-after: auto; }
+}
 
 /* ─── PAGE SIZE: reMarkable 1/2 ───
    Screen is 1404×1872 px @ 226 dpi = 6.2124in × 8.2832in (3:4). Renderers are written
@@ -808,8 +822,13 @@ dialog::backdrop { background: rgba(0,0,0,0.35); }
       <option value="letter">Letter</option>
       <option value="a4">A4 (210 × 297 mm)</option>
       <option value="a5">A5 (148 × 210 mm)</option>
+      <option value="a5-cut">A4 – 2 × A5 (Cut &amp; Punch)</option>
       <option value="rm">reMarkable 1/2</option>
     </select>
+  </div>
+  <div class="ctrl-group" id="ctrl-cut" style="display:none" title="A4 landscape, actual size, one page per sheet. For double-sided output flip on the short edge.">
+    <label><input type="checkbox" id="inp-cut-marks" checked onchange="STORAGE.set('cutMarks', this.checked)"> Cut line</label>
+    <span style="font-size:9px;color:#666;max-width:140px">2 A5 per A4 · duplex: short-edge flip</span>
   </div>
   <div class="ctrl-group" id="ctrl-margin" title="Ignored in reMarkable size (no binding — thin even margins)">
     <label>Margin</label>
@@ -988,6 +1007,7 @@ dialog::backdrop { background: rgba(0,0,0,0.35); }
   <div id="preview-area" style="position:relative">
     <button id="btn-margins" onclick="toggleMargins()" title="Show/hide margin guides" style="position:absolute;top:8px;right:8px;z-index:10;font-size:9px;padding:2px 7px;border:1px solid #ddd;border-radius:3px;background:#fff;cursor:pointer;color:#999">Guides</button>
     <div id="preview-wrapper"></div>
+    <div id="cut-print-root"></div>
   </div>
 </div>
 
@@ -2603,7 +2623,8 @@ function applyMargin() {
 function injectPrintExtras(wrapper) {
   const name = document.getElementById('inp-username').value.trim();
   if (name) {
-    wrapper.querySelectorAll('.planner-page').forEach(pg => {
+    wrapper.querySelectorAll('.planner-page:not([data-cut-blank])').forEach(pg => {
+      if (pg.querySelector('.print-name')) return;
       const d = document.createElement('div');
       d.className = 'print-name';
       d.textContent = name;
@@ -2613,6 +2634,7 @@ function injectPrintExtras(wrapper) {
 }
 
 function doPrint() {
+  if (isCutSize()) return printCutJob(currentCutJob());
   const backVal = document.getElementById('inp-back-mode').value || 'blank';
   const wrapper = document.getElementById('preview-wrapper');
   if (backVal === 'blank') { injectPrintExtras(wrapper); window.print(); return; }
@@ -2660,6 +2682,12 @@ function fitIsoContent(root) {
       inner.appendChild(content);
     }
     const cs = getComputedStyle(inner);
+    // Keep the original layout's alignment inside the fitting wrapper
+    // (e.g. divider pages must remain vertically and horizontally centered).
+    content.style.justifyContent = cs.justifyContent;
+    content.style.alignItems = cs.alignItems;
+    content.style.rowGap = cs.rowGap;
+    content.style.columnGap = cs.columnGap;
     const width = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const height = inner.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     if (width <= 0 || height <= 0) return;
@@ -2688,6 +2716,16 @@ function renderCurrent() {
 }
 
 function printWeekDays(n = 5) {
+  if (isCutSize()) {
+    const params = captureParams();
+    const mon = weekMonday(parseDate(params.date));
+    const back = document.getElementById('inp-back-mode').value || 'blank';
+    const items = Array.from({length:n}, (_,i) => {
+      const d = addDays(mon, i);
+      return {pageId:'daily-slip', params:{...params,date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}, margin:getMarginMode(), back};
+    });
+    return printCutJob(makeCutJob(items, getDuplexMode() === 'double'));
+  }
   const mon     = weekMonday(parseDate(document.getElementById('inp-date').value));
   const mode    = getMarginMode();
   const backVal = document.getElementById('inp-back-mode').value || 'blank';
@@ -3166,20 +3204,26 @@ function inkify(root) {
 }
 
 window.addEventListener('beforeprint', () => {
-  const root = document.getElementById('preview-wrapper');
+  const root = isCutSize() ? renderCutJob(cutPendingJob || currentCutJob()) : document.getElementById('preview-wrapper');
   compactA5(root);
   fitIsoContent(root);
   inkify(root);
 });
 
+window.addEventListener('afterprint', () => { cutPendingJob = null; document.getElementById('cut-print-root').replaceChildren(); });
+
 function setPageSize(size) {
-  if (!['letter', 'a4', 'a5', 'rm'].includes(size)) size = 'letter';
+  if (!['letter', 'a4', 'a5', 'a5-cut', 'rm'].includes(size)) size = 'letter';
   STORAGE.set('pageSize', size);
   document.getElementById('inp-page-size').value = size;
-  for (const key of ['rm', 'a4', 'a5']) document.body.classList.toggle('size-' + key, size === key);
-  const paper = { rm: '6.2124in 8.2832in', a4: '210mm 297mm', a5: '148mm 210mm' }[size];
+  for (const key of ['rm', 'a4', 'a5']) document.body.classList.toggle('size-' + key, size === key || (key === 'a5' && size === 'a5-cut'));
+  document.body.classList.toggle('size-cut', size === 'a5-cut');
+  document.getElementById('ctrl-cut').style.display = size === 'a5-cut' ? 'flex' : 'none';
+  document.getElementById('inp-cut-marks').checked = STORAGE.get('cutMarks') !== false;
+  const paper = { rm: '6.2124in 8.2832in', a4: '210mm 297mm', a5: '148mm 210mm', 'a5-cut':'297mm 210mm' }[size];
   document.getElementById('page-size-css').textContent = paper ? `@page { size: ${paper}; margin: 0; }` : '';
   renderCurrent(); // re-render so the preview picks up / drops the reMarkable ink pass
+  if (document.getElementById('queue-list') && printQueue.length) renderQueue();
 }
 
 // ── MARGIN GUIDES ──────────────────────────────────────────────────────────
@@ -3262,7 +3306,11 @@ function renderQueue() {
   badge.textContent = ` (${printQueue.length})`;
 
   const totalPages = queuePageCount();
-  if (duplex === 'double') {
+  if (isCutSize()) {
+    // Render counts because a template can itself have multiple pages.
+    const job = makeCutJob(printQueue, duplex === 'double');
+    summary.textContent = `${Math.ceil(job.leaves.length / 2)} A4 sheet(s) · ${job.leaves.length} A5 leaf/leaves${job.duplex ? ' · short-edge duplex' : ''}`;
+  } else if (duplex === 'double') {
     const sheets = printQueue.length;
     summary.textContent = `${sheets} sheet${sheets !== 1 ? 's' : ''} · ${totalPages} pages`;
   } else {
@@ -3298,8 +3346,89 @@ function renderQueue() {
 
 const BLANK_PAGE = `<div class="planner-page"><div class="page-inner"></div></div>`;
 
+let cutPendingJob = null;
+function isCutSize() { return document.body.classList.contains('size-cut'); }
+
+// A logical leaf owns its own front/back; never place a back beside its front.
+// Short-edge flip on landscape A4 mirrors left and right, so [F1,F2] is
+// followed by [B2,B1]. Pad a missing second leaf on *both* sides.
+function planCutSides(leaves, duplex) {
+  const sides = [];
+  for (let i = 0; i < leaves.length; i += 2) {
+    const a = leaves[i], b = leaves[i+1];
+    sides.push([a.front, b?.front || null]);
+    if (duplex) sides.push([b?.back || null, a.back || null]);
+  }
+  return sides;
+}
+function cutPages(markup, margin) {
+  const template = document.createElement('template');
+  template.innerHTML = markup;
+  return [...template.content.querySelectorAll('.planner-page')].map(page => {
+    page.querySelectorAll('.page-inner').forEach(el => applyMarginToEl(el, margin));
+    return page.outerHTML;
+  });
+}
+function makeCutJob(items, forceDuplex = false, numbers = false) {
+  const duplex = forceDuplex || items.some(item => item.back && item.back !== 'blank');
+  const leaves = [];
+  let n = 0;
+  for (const item of items) {
+    const blank = item.pageId === '__blank__';
+    const fronts = blank ? [null] : cutPages(renderWithParams(item.pageId, item.params), item.margin);
+    const mode = getBackMode(item.margin);
+    let backs = [];
+    if (!blank && item.back === 'duplicate') {
+      backs = cutPages(renderWithParams(item.pageId,item.params), mode);
+    } else if (!blank && ['notes','notes-dated'].includes(item.back)) {
+      const date = item.back === 'notes-dated' ? notesDateLabel(item.pageId,item.params) : '';
+      const note = cutPages(pgNotesPage(date),mode)[0];
+      backs = fronts.map(() => note);
+    }
+    for (let i = 0; i < fronts.length; i++) {
+      const numbered = markup => {
+        if (!markup) return null;
+        if (!numbers) return markup;
+        const box = document.createElement('template'); box.innerHTML = markup;
+        const footer = document.createElement('div');
+        footer.className = 'print-pnum';
+        footer.style.cssText = 'position:absolute;bottom:3mm;left:8mm;font-size:5pt;color:#aaa';
+        footer.textContent = String(++n);
+        box.content.firstElementChild.append(footer);
+        return box.content.firstElementChild.outerHTML;
+      };
+      leaves.push({front:numbered(fronts[i]), back:numbered(backs[i])});
+    }
+  }
+  return {leaves, duplex};
+}
+function currentCutJob() {
+  if (!currentPageId) return {leaves: [], duplex:false};
+  return makeCutJob([{pageId:currentPageId,params:captureParams(),margin:getMarginMode(),
+    back:document.getElementById('inp-back-mode').value || 'blank'}],getDuplexMode() === 'double');
+}
+function renderCutJob(job) {
+  const root = document.getElementById('cut-print-root');
+  const mark = document.getElementById('inp-cut-marks').checked ? ' cut-mark' : '';
+  root.innerHTML = planCutSides(job.leaves, job.duplex).map(side =>
+    `<div class="cut-sheet${mark}">${side.map(markup =>
+      `<div class="cut-cell">${markup || '<div class="planner-page" data-cut-blank></div>'}</div>`).join('')}</div>`
+  ).join('');
+  injectPrintExtras(root);
+  compactA5(root);
+  fitIsoContent(root);
+  return root;
+}
+function printCutJob(job) {
+  if (!job.leaves.length) return;
+  cutPendingJob = job;
+  window.print();
+}
+
+
 function printQueueItems() {
   if (printQueue.length === 0) return;
+  if (isCutSize()) return printCutJob(makeCutJob(printQueue, getDuplexMode() === 'double', document.getElementById('inp-page-nums').checked));
   const wrapper     = document.getElementById('preview-wrapper');
   const savedHtml   = wrapper.innerHTML;
   const savedMargin = getMarginMode();
@@ -3491,7 +3620,7 @@ function toggleSec(hdr) {
 
     <div style="font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#999;margin-bottom:8px">Worth knowing</div>
     <ul style="font-size:12.5px;line-height:1.65;color:#444;padding-left:20px;margin-bottom:20px">
-      <li>Choose Letter, A4 (210 × 297 mm), A5 (148 × 210 mm), or reMarkable 1/2 in Size. Match the paper size when printing. In your browser's print dialog, set margins to <strong>None</strong> and scale to <strong>100%</strong>.</li>
+      <li>Choose Letter, A4, A5, A4 – 2 × A5 (Cut &amp; Punch), or reMarkable 1/2 in Size. Cut &amp; Punch previews one A5 template and prints two per landscape A4 side; for double-sided printing choose short-edge flip, one page per sheet, and cut at 148.5 mm. Match the paper size when printing. In your browser's print dialog, set margins to <strong>None</strong> and scale to <strong>100%</strong>.</li>
       <li>The <strong>Margin</strong> setting shifts the binding edge for left- or right-hand pages in a binder.</li>
       <li>Star any page (★) to pin it to Favorites. Your accent color, name, favorites and saved queues are remembered on this device.</li>
     </ul>
