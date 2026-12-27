@@ -540,6 +540,9 @@ body.size-a5 .show-guides .page-inner.cp::before { inset: 8mm 11.5mm; }
 
 /* A4 cut & punch: two native portrait A5 leaves, no printer-side scaling.
    The 1 mm ISO rounding difference is shared across the two 148.5 mm cells. */
+.cut-flip { display: none; }
+body.size-cut .portrait-flip { display: none; }
+body.size-cut .cut-flip { display: inline; }
 #cut-print-root { position: absolute; left: -100000px; top: 0; }
 .cut-sheet { width: 297mm; height: 210mm; position: relative; display: flex; overflow: hidden; background: white; }
 .cut-cell { width: 148.5mm; height: 210mm; flex: none; display: flex; justify-content: center; }
@@ -981,7 +984,7 @@ dialog::backdrop { background: rgba(0,0,0,0.35); }
           <button class="btn" style="flex:1;font-size:9px;padding:1px 6px;height:20px" onclick="addAndrewsFavorite()">+ Queue</button>
           <button class="btn btn-primary" style="flex:1;font-size:9px;padding:1px 6px;height:20px" onclick="printAndrewsFavorite()">Print</button>
         </div>
-        <div style="font-size:8px;color:#ccc;margin-top:3px;line-height:1.35">Uses the Date field&#39;s week. Print two-sided (long-edge flip) so each front/back pair shares one sheet.</div>
+        <div style="font-size:8px;color:#ccc;margin-top:3px;line-height:1.35">Uses the Date field&#39;s week. Print two-sided (<span class="portrait-flip">long-edge flip</span><span class="cut-flip">short-edge flip</span>) so each front/back pair shares one sheet.</div>
       </div>
       <div id="preset-section" style="border-bottom:1px solid #f0f0f0;padding:4px 8px">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -3309,7 +3312,8 @@ function renderQueue() {
   if (isCutSize()) {
     // Render counts because a template can itself have multiple pages.
     const job = makeCutJob(printQueue, duplex === 'double');
-    summary.textContent = `${Math.ceil(job.leaves.length / 2)} A4 sheet(s) · ${job.leaves.length} A5 leaf/leaves${job.duplex ? ' · short-edge duplex' : ''}`;
+    const sheets = Math.ceil(job.leaves.length / 2);
+    summary.textContent = `${sheets} A4 sheet${sheets === 1 ? '' : 's'} · ${job.leaves.length} A5 ${job.leaves.length === 1 ? 'leaf' : 'leaves'}${job.duplex ? ' · short-edge duplex' : ''}`;
   } else if (duplex === 'double') {
     const sheets = printQueue.length;
     summary.textContent = `${sheets} sheet${sheets !== 1 ? 's' : ''} · ${totalPages} pages`;
